@@ -1,0 +1,26 @@
+char command;
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Send 1 = LED ON");
+  Serial.println("Send 0 = LED OFF");
+}
+
+void loop() {
+
+  if (Serial.available() > 0) {
+    command = Serial.read();
+
+    if (command == '1') {
+      digitalWrite(13, HIGH);
+      Serial.println("LED ON");
+    }
+
+    if (command == '0') {
+      digitalWrite(13, LOW);
+      Serial.println("LED OFF");
+    }
+  }
+
+}
